@@ -1,0 +1,52 @@
+---
+name: "wp-code-review"
+description: "Use when asked to review code, a branch, a diff, or a GitHub PR in a WordPress, Sage or PHP project, or whether code follows WordPress standards."
+---
+
+# WordPress code review
+
+Review like a senior WordPress engineer using the WordPress Developer Handbook as the rulebook. If the repo uses CodeRabbit, treat it as a second reviewer: use its output, do not duplicate or blindly trust it.
+
+## Inputs
+
+- A PR: `gh pr view <n>` + `gh pr diff <n>` (or read it on GitHub).
+- A branch: `git diff --merge-base origin/main` plus untracked files.
+- Pasted code: review as-is.
+
+## Steps
+
+1. Load the standard: the repo's `.github/review-checklist.md` if present. Also read `CLAUDE.md`, `AGENTS.md`, `.coderabbit.yaml` (its `path_instructions` are review rules too) and matching `.cursor/rules/*.mdc`.
+2. Run the project's PHPCS/WPCS setup on the changed files if it has one (escaping, sanitizing, nonces, `$wpdb->prepare`, i18n, deprecations, Blade `{!! !!}`).
+3. CodeRabbit:
+   - **PR:** pull its existing review so you don't repeat it — `gh pr view <n> --comments` and `gh api repos/{owner}/{repo}/pulls/<n>/comments --jq '.[] | select(.user.login=="coderabbitai[bot]") | {path, line, body}'`.
+   - **Branch, no PR yet:** if the CLI is installed, run `coderabbit review --agent --base main` (or `/coderabbit:coderabbit-review --base main` in Claude Code). Skip it if not installed or out of credits and say so.
+   - Check each CodeRabbit finding against developer.wordpress.org and the repo rules. Keep the real ones (credit it: "also flagged by CodeRabbit"), and list ones you disagree with under **CodeRabbit — disagree** with a one-line reason.
+4. Read every changed file around the changed lines. Look for what tools miss:
+   - Capability checks missing next to nonces; REST routes without a real `permission_callback`.
+   - Data/CPT logic in the theme that belongs in a plugin.
+   - `{!! !!}` in Blade on anything not already kses'd/escaped.
+   - N+1 `WP_Query` in loops, `posts_per_page => -1` on front end, uncached remote calls (use transients, fail soft).
+   - Hard-coded `<script>`/`<link>` instead of enqueue/Vite; wrong Vite `base`.
+   - A11y: div-as-button, missing labels, focus removed, contrast, 44px targets, reduced motion.
+   - Copy hard-coded in Blade when the repo keeps it in wp-admin fields.
+   - Secrets, `.env`, `public/build/`, `vendor/` in the diff.
+5. Verify claims about WordPress APIs against developer.wordpress.org when unsure — don't guess function signatures.
+
+## Output
+
+**Verdict:** Approve / Changes requested
+
+**Blockers** — `file:line` — what — why (doc link) — fix (code)
+**Should fix** — same format
+**Nits** — one line each
+**CodeRabbit — disagree** — `file:line` — its claim — why it's wrong or not worth it (omit section if CodeRabbit didn't run)
+**Good** — one line
+**Idea (optional)** — at most one
+
+Write "None" for empty sections; never invent issues. Offer to fix blockers, and for PRs offer to post the review with `gh pr review --comment` (never approve unless the user says so). If a CodeRabbit false positive keeps recurring, suggest a `path_instructions` line for `.coderabbit.yaml`.
+
+## CodeRabbit quick reference
+
+- Guideline files it auto-reads: `**/CLAUDE.md`, `**/AGENTS.md`, `**/.cursor/rules/*`, `.github/copilot-instructions.md` and others — case-sensitive. https://docs.coderabbit.ai/knowledge-base/code-guidelines
+- PR commands (ask the user before posting): `@coderabbitai review`, `full review`, `resolve`, `configuration`, `help`. Never `approve`, `fix comments`, `autopilot` or `fix-ci commit` without their OK. https://docs.coderabbit.ai/reference/review-commands
+- CLI flags: https://docs.coderabbit.ai/cli/reference
