@@ -39,7 +39,7 @@ Or name the ones you want:
 bash wp-claude-skills/install.sh wp-code-review seo-improvement
 ```
 
-The script copies skills to `~/.claude/skills`, where they work in all your projects. If you already have a different skill with the same name, it shows the changes and asks before replacing yours.
+The script copies skills to `~/.claude/skills`, where they work in all your projects. If you already have a different skill with the same name, it shows the changes and asks before replacing yours. A replaced copy is saved in `~/.claude/skills-backup`.
 
 ### Option 2: Ask Claude Code
 
@@ -98,6 +98,12 @@ Ask for a task the skill covers and Claude loads it by itself. In Claude Code, y
 ```
 
 To check what's installed, run `/skills` in Claude Code.
+
+## Ideas for combining them
+
+- Before a merge: `wp-code-review`, with `doc-references` for anything it isn't sure about.
+- After an audit: `seo-improvement` to pick the page, then `wp-content-writing-rules` to rewrite it.
+- Small fixes: add "keep token use low" so `token-discipline` loads too.
 
 ## Update
 

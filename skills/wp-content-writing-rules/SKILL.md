@@ -19,6 +19,16 @@ Do the steps that fit the request:
 
 Never publish or change a live post unless the user asks for it.
 
+## Before you start
+
+If the user hasn't said, ask these in one message, and only the ones you can't work out from the site or the request:
+
+1. Who is the reader, and what should they do after reading?
+2. What have you done or seen first-hand on this topic?
+3. Is there an existing post on it?
+
+For a small edit, skip the questions and edit.
+
 ## 1. Reader and reading level
 
 Pick one primary reader before drafting, such as a shop owner, a site editor, or a developer. Ask if the request doesn't make it clear. A second reader gets one short section, not half the post. When the primary reader is a developer, the post still has to work for a beginner, a mid-level developer, and a senior developer.
@@ -61,6 +71,12 @@ The goal is honest, specific writing. Specific detail is what makes a post read 
 - Emojis and exclamation marks in body text.
 
 The author reads every draft and adds their own details before it goes live. Flag every fact they need to confirm.
+
+**Example of an edit:**
+
+| Before | After |
+| --- | --- |
+| In today's digital world, it's crucial to leverage caching in order to unlock robust performance. | Use caching to make your pages faster and more reliable. |
 
 ## 3. Keyword research for the post topic
 
@@ -151,3 +167,10 @@ Give the author a short block with:
 - Title and meta description with character counts.
 - Internal and external links used.
 - A list of every item they must confirm or supply: first-hand details, unmeasured numbers, anything not verified against a source.
+
+## 8. Before it goes live
+
+- Preview on a phone width. Check that tables and code blocks scroll instead of breaking the page.
+- Click every link in the preview.
+- Check the category, excerpt, featured image and alt text.
+- Keep it a draft until the author has filled every `[AUTHOR: ...]` mark.

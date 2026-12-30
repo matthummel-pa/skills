@@ -6,13 +6,16 @@
 #   bash install.sh --list               show the skill names
 #
 # New skills are copied, identical ones skipped, and different ones shown as a
-# diff and replaced only if you type "y". Your other skills aren't touched.
+# diff and replaced only if you type "y". A replaced copy is moved to the
+# skills-backup folder next to your skills. Your other skills aren't touched.
 set -euo pipefail
 
 # Run from anywhere: skills are read from the folder this script sits in.
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # Claude Code uses ~/.claude unless CLAUDE_CONFIG_DIR says otherwise.
 DEST="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills"
+# Kept outside the skills folder so Claude doesn't load old copies.
+BACKUP="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills-backup/$(date +%Y%m%d-%H%M%S)-$$"
 
 # Every folder in skills/ that has a SKILL.md is a skill.
 available=()
@@ -68,7 +71,7 @@ for name in "${names[@]}"; do
     answer=""
     read -r -p "Replace your $name with the repo version? [y/N] " answer || true
     case "$answer" in
-      y|Y|yes) rm -rf "$target"; cp -R "$src" "$target"; replaced="$replaced $name" ;;
+      y|Y|yes) mkdir -p "$BACKUP"; mv "$target" "$BACKUP/$name"; cp -R "$src" "$target"; replaced="$replaced $name" ;;
       *) kept="$kept $name" ;;
     esac
   fi
@@ -82,6 +85,7 @@ echo "Installed:            ${installed:- none}"
 echo "Skipped (same):       ${skipped:- none}"
 echo "Replaced:             ${replaced:- none}"
 echo "Kept yours (differs): ${kept:- none}"
+if [ -n "$replaced" ]; then echo "Old copies saved in:  $BACKUP"; fi
 if [ -n "$failed" ]; then
   echo "Missing SKILL.md:     $failed" >&2
   exit 1

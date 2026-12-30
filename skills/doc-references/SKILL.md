@@ -26,6 +26,10 @@ Optional: to skip Claude Code's permission prompt for a site you trust, add a ru
 
 ---
 
+## Check the project's versions first
+
+Read the version before you read the docs: `composer.json` and `composer.lock` for PHP packages, `package.json` for JavaScript, the theme or plugin header for `Requires at least` and `Requires PHP`, and `wp core version` if WP-CLI is available. Match the doc to that version, not to the newest release.
+
 ## WordPress and Roots
 
 | Source | Entry point | Use it for |
@@ -35,6 +39,8 @@ Optional: to skip Claude Code's permission prompt for a site you trust, add a ru
 | Bedrock | https://roots.io/bedrock/ | 12-factor WordPress layout, Composer-managed core/plugins, `.env`, `config/environments/`. |
 | WP Bones — WordPress environments | https://wpbones.com/docs/getting-started/wordpress-environments | Reference for how `WP_ENVIRONMENT_TYPE` / local-staging-production setups are handled. WP Bones is a Laravel-style **plugin** framework, separate from Sage and Bedrock, so borrow the environment ideas unless the project already uses it. |
 | Freemius Help Center | https://freemius.com/help/ | Monetizing a plugin or theme: SDK setup (`fs_dynamic_init`), plans and pricing, licensing, trials, free/pro builds, checkout, and the Developer Dashboard. Use it for Freemius behavior. |
+| WP-CLI | https://developer.wordpress.org/cli/commands/ | Command names and flags before you run them, especially anything that writes to the database. |
+| PHP Manual | https://www.php.net/manual/ | Function signatures, and which PHP version added or deprecated a feature. |
 | Tailwind CSS | https://tailwindcss.com/ | v4 `@theme`, `@custom-variant`, `@utility`, Vite plugin. Check which major version the project uses first: v3 `tailwind.config.js` answers are usually wrong for v4. |
 
 ## Web platform (HTML, CSS, JS, browser support)
@@ -78,6 +84,16 @@ These are reading lists, not reference docs. Don't cite them as the source for a
 | CSS Weekly | https://css-weekly.com/ | Weekly CSS news. |
 
 ---
+
+## How to cite it
+
+One line is enough: what you checked, the version, and the link. For example: "Checked for WordPress `<version>`: `register_block_type` accepts a path to `block.json` (WordPress code reference: https://developer.wordpress.org/reference/functions/register_block_type/)."
+
+If you have no web access, say "unverified" next to the detail and tell the user which page to check.
+
+## Add your own
+
+Add a row for any tool your project depends on: the official entry point and what to use it for. Remove rows you never need, since a shorter list is faster to scan.
 
 ## Precedence when sources disagree
 
