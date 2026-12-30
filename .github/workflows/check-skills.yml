@@ -1,0 +1,22 @@
+name: Check skills
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check skills, catalog and README cards
+        run: python3 .github/scripts/build-hub.py --check
+      - name: Test the installer
+        run: |
+          export HOME="$(mktemp -d)"
+          bash install.sh
+          bash install.sh | grep "Installed: .*none"

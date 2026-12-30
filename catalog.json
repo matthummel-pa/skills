@@ -1,0 +1,57 @@
+{
+  "categories": [
+    {
+      "title": "Code",
+      "intro": "Write and review WordPress and web code.",
+      "skills": [
+        {
+          "name": "wp-code-review",
+          "icon": "code",
+          "summary": "Reviews a branch, diff or PR against WordPress standards.",
+          "try": "Review this branch before I merge it",
+          "best_in": "Claude Code"
+        },
+        {
+          "name": "doc-references",
+          "icon": "book",
+          "summary": "Has Claude check the official docs before it writes code.",
+          "try": "Check the docs for this hook first",
+          "best_in": "Claude Code and the Claude app"
+        }
+      ]
+    },
+    {
+      "title": "Content and SEO",
+      "intro": "Get pages found, and make them worth reading.",
+      "skills": [
+        {
+          "name": "seo-improvement",
+          "icon": "search",
+          "summary": "Audits a WordPress site's SEO from evidence, then fixes it in small stages.",
+          "try": "Audit this site's SEO and show me a plan",
+          "best_in": "Claude Code and the Claude app"
+        },
+        {
+          "name": "wp-content-writing-rules",
+          "icon": "pen",
+          "summary": "Keyword research, structure, readability and copy editing for posts and pages.",
+          "try": "Edit this post so it's easier to read",
+          "best_in": "Claude Code and the Claude app"
+        }
+      ]
+    },
+    {
+      "title": "Workflow",
+      "intro": "Get more out of each session.",
+      "skills": [
+        {
+          "name": "token-discipline",
+          "icon": "gauge",
+          "summary": "Keeps a coding session small so it uses fewer tokens.",
+          "try": "Fix this bug and keep token use low",
+          "best_in": "Claude Code"
+        }
+      ]
+    }
+  ]
+}
