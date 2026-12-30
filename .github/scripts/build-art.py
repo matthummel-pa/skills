@@ -138,9 +138,10 @@ def button_svg(label: str, primary: bool) -> str:
     text_w = outline(label, "label", size, 0, 0)[1]
     w = round(text_w + pad_x * 2)
     fill, ink = (NAVY, WHITE) if primary else (WHITE, NAVY)
+    edge = RULE if primary else NAVY  # a light edge keeps the navy button visible in dark mode
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{html.escape(label)}">'
-        f'<rect x=".75" y=".75" width="{w - 1.5}" height="{h - 1.5}" fill="{fill}" stroke="{NAVY}" stroke-width="1.5"/>'
+        f'<rect x=".75" y=".75" width="{w - 1.5}" height="{h - 1.5}" fill="{fill}" stroke="{edge}" stroke-width="1.5"/>'
         f'{text_path(label, "label", size, (w - text_w) / 2, h / 2 + 5, ink)}</svg>\n'
     )
 
