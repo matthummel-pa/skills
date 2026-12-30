@@ -87,7 +87,7 @@ These are reading lists, not reference docs. Don't cite them as the source for a
 
 ## How to cite it
 
-One line is enough: what you checked, the version, and the link. For example: "`register_block_type` accepts a path to `block.json` (WordPress code reference: https://developer.wordpress.org/reference/functions/register_block_type/)."
+One line is enough: what you checked, the version, and the link. For example: "Checked for WordPress `<version>`: `register_block_type` accepts a path to `block.json` (WordPress code reference: https://developer.wordpress.org/reference/functions/register_block_type/)."
 
 If you have no web access, say "unverified" next to the detail and tell the user which page to check.
 
