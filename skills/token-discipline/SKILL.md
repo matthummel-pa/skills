@@ -31,3 +31,20 @@ Context:
 
 - Keep always-on instructions such as `CLAUDE.md` short. Put facts that apply to one part of the project in a path-scoped rule under `.claude/rules/`.
 - When the thread gets long, offer a short handoff note: the goal, the files, the decisions made, and the next step. The user can start a new session with that instead of pasting the old thread.
+
+Ask well (tips to pass on to the user):
+
+- Name the file, the problem, and what done looks like: "In `header.php`, the menu overlaps the logo under 600px. Fix only that."
+- Paste the exact error, not a description of it.
+- Say what not to touch.
+
+Handoff note, when you offer one:
+
+```text
+Goal:
+Files:
+Done so far:
+Decided:
+Next step:
+How to check it:
+```

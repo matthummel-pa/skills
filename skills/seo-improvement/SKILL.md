@@ -34,6 +34,22 @@ This works for any WordPress site: a local business, a shop, a publisher, a nonp
 - Prefer reversible edits and make one logical change at a time.
 - If the site is production-connected, ask before publishing or running migrations.
 
+## Match the size to the request
+
+| Request | Do |
+| --- | --- |
+| One page ("why doesn't this page rank?") | Check its indexing, title, H1, content against intent, and internal links. Skip the site-wide phases. |
+| Quick check | Phases 0 to 2, then the top three fixes |
+| Full audit | All phases, one stage per session |
+
+## No repository or exports?
+
+You can still check a public page: its title, meta description, canonical, robots meta, headings, structured data, `/robots.txt` and the sitemap. Say which findings come from public pages only. To get better evidence, ask for one of these:
+
+- Search Console > Performance > Search results > Export (last 3 months, queries and pages)
+- Search Console > Indexing > Pages, with the reasons pages aren't indexed
+- A PageSpeed Insights link or report for one key page
+
 ## Phase 0: Establish context
 
 Before starting, identify:
@@ -257,6 +273,16 @@ Test:
 
 If a form or integration is broken, report it as both a technical and conversion issue. Fix it only with the existing approved integration or after approval to change the integration.
 
+## Priority table
+
+Use one table for the plan, so the user can pick from it:
+
+| Finding | Evidence | Label | Impact | Effort | Next step |
+| --- | --- | --- | --- | --- | --- |
+| Two pages target the same query | Search Console export, both URLs listed | Confirmed | High | Medium | Merge, then redirect the weaker one |
+
+The row above is an example of the format, not a finding. Impact and effort are judgements (High, Medium, Low), not traffic forecasts.
+
 ## Required output after each work session
 
 Produce a concise report containing:
@@ -280,6 +306,10 @@ Separate confirmed issues from items that need Search Console, browser, server, 
 ### Next recommended step
 
 Recommend no more than three next actions, ordered by expected impact and effort.
+
+## Set expectations
+
+Search results change over weeks, not minutes, and no change guarantees a ranking. Note the date of each change and compare the same pages and queries in Search Console after about four weeks.
 
 ## Suggested first execution plan
 
