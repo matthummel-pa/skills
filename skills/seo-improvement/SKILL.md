@@ -19,7 +19,7 @@ Improve organic visibility and qualified leads by addressing:
 6. Commercial service pages and case studies
 7. Local and trust signals
 
-The default project context is a WordPress site whose primary concern is low rankings. Adapt recommendations to the actual repository and site instead of assuming every audit item applies.
+This works for any WordPress site: a local business, a shop, a publisher, a nonprofit, or a freelancer. Adapt it to the actual site and skip the items that don't apply. If there is no repository, work from the live pages, WordPress access, or exports the user can give you, and say what you couldn't check.
 
 ## Operating rules
 
@@ -104,18 +104,15 @@ Create an intent map before writing new pages.
 At minimum, evaluate whether the site has one strong canonical page for each valuable intent:
 
 - Homepage and primary positioning
-- Services overview
-- Custom WordPress development
-- Theme development
-- Plugin development
-- WooCommerce development
-- Maintenance, modernization, or cleanup
-- Agency overflow or white-label development
-- Full-stack development, only if it is a priority service
-- Projects and case studies
+- Services or product overview
+- One page for each priority service, product category, or offer
+- Location or service area, when it matters to buyers
+- Case studies, projects, or other proof
 - About and trust proof
-- Contact and qualification
+- Contact, booking, or purchase
 - Evergreen educational content
+
+Build the list from what the business sells, not from a template.
 
 For every proposed page, document:
 
@@ -155,7 +152,7 @@ For project pages, use a case-study structure:
 7. Related service
 8. Contact CTA
 
-Do not invent metrics. Use “not available” or omit the section when results were not supplied.
+Do not invent metrics. Use "not available" or omit the section when results were not supplied.
 
 ## Phase 5: Implement technical SEO improvements
 
@@ -171,6 +168,7 @@ Only after inspecting the existing implementation:
 - Validate structured data against visible page content.
 - Use appropriate schema such as Person or Organization, WebSite, WebPage, Article, Service, and BreadcrumbList where justified.
 - Do not add review, rating, or FAQ schema without qualifying visible content.
+- Do not recommend FAQ schema as a way to win a search feature. Google stopped showing FAQ rich results in May 2026.
 
 Before changing robots, redirects, canonical logic, or indexation settings, show:
 
@@ -187,10 +185,10 @@ Measure before optimizing.
 Check representative pages on mobile and desktop:
 
 - Homepage
-- About page
-- Projects index
-- One project page
+- One high-value service, product, or category page
+- One case study or project page, if the site has them
 - One article
+- The contact, booking, or checkout page
 
 Prioritize:
 
@@ -207,25 +205,25 @@ Do not trade away accessibility, image quality, or essential functionality for a
 
 ## Phase 7: Content strategy
 
-Prioritize evergreen content tied to buyer problems instead of publishing only software release news.
+Prioritize evergreen content tied to buyer problems over news that dates quickly.
 
-Useful topic clusters may include:
+Find clusters in what buyers ask before they choose:
 
-- WordPress handoff and ownership
-- Theme and plugin maintenance
-- WooCommerce workflows
-- Accessibility and editable content
-- Replacing fragile page-builder setups
-- Agency overflow development
-- Custom themes, blocks, and page builders
-- Modernizing older WordPress sites
+- Cost, timing, and what's included
+- How to choose between options
+- Common problems and how to fix them
+- Preparation, care, or maintenance
+- Comparisons with the alternatives
+- Local questions, when location matters
+
+Use Search Console queries, support emails, and sales questions as the source. Do not guess at demand.
 
 Every cluster should have:
 
 - One hub or strongest guide
 - Supporting articles with distinct intent
 - Links to relevant services
-- Links to relevant project proof
+- Links to relevant proof
 - A clear conversion path
 
 Refresh existing articles when they have impressions or relevant queries. Preserve useful history, add an updated date only when the content was materially reviewed, and avoid changing URLs unnecessarily.
@@ -245,13 +243,15 @@ When location is part of the business strategy:
 
 SEO work should lead to useful actions.
 
+Ask before submitting a form or placing an order on a live site, because it can email real people or create real records. Use staging when there is one.
+
 Test:
 
 - Contact form submission
 - Newsletter signup
 - Mobile navigation
-- Project-to-service links
-- Service-to-contact links
+- Links from proof and articles to the matching service or product
+- Links from service or product pages to contact, booking, or checkout
 - Analytics events for important conversions
 - Error states and success states
 
@@ -286,10 +286,10 @@ Recommend no more than three next actions, ordered by expected impact and effort
 When invoked on an unfamiliar WordPress repository, follow this order:
 
 1. Inspect the repository and establish the current branch and deployment target.
-2. Locate the homepage, services, projects, articles, SEO plugin, sitemap, schema, and redirect logic.
+2. Locate the homepage, service or product pages, articles, SEO plugin, sitemap, schema, and redirect logic.
 3. Produce an evidence table of confirmed, likely, and unverified findings.
 4. Present a proposed priority plan before modifying production-oriented behavior.
-5. Start with the homepage positioning, one highest-value service page, and one project case study.
+5. Once approved, start with the homepage positioning and the highest-value service or product page, then one piece of proof.
 6. Validate links, metadata, schema, forms, and build output.
 7. Report exactly what changed and what still requires Search Console or production verification.
 
@@ -303,4 +303,4 @@ The task is complete only when:
 - Changes are reversible and documented.
 - Tests and validation have been run where available.
 - Remaining uncertainty is clearly labeled.
-- The customer has a prioritized next step.
+- The user has a prioritized next step.

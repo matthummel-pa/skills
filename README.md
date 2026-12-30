@@ -1,18 +1,49 @@
 # Skills
 
-Claude Code skills for WordPress and web work, by [Matt Hummel](https://matthummel.com). Each one is a single `SKILL.md` you can copy on its own.
+Free Claude skills for WordPress and web work, by [Matt Hummel](https://matthummel.com). A skill is a set of instructions Claude loads when your task calls for it. Each one here is a single `SKILL.md` text file, with no scripts, hooks or background updates.
 
-| Skill | What it does |
+## What's included
+
+| Skill | What it does | Try asking |
+| --- | --- | --- |
+| [`wp-code-review`](skills/wp-code-review/SKILL.md) | Reviews a branch, diff or PR against WordPress standards | "Review this branch before I merge it" |
+| [`seo-improvement`](skills/seo-improvement/SKILL.md) | Audits a WordPress site's SEO from evidence, then fixes it in small stages | "Audit this site's SEO and show me a plan" |
+| [`wp-content-writing-rules`](skills/wp-content-writing-rules/SKILL.md) | Keyword research, structure, readability and copy editing for posts and pages | "Edit this post so it's easier to read" |
+| [`doc-references`](skills/doc-references/SKILL.md) | Has Claude check the official docs before it writes code | "Check the docs for this hook first" |
+| [`token-discipline`](skills/token-discipline/SKILL.md) | Keeps a coding session small so it uses fewer tokens | "Fix this bug and keep token use low" |
+
+## Install
+
+Pick the option that matches where you use Claude. Installing in Claude Code doesn't add a skill to the Claude app. Skills you add in the app can sync to Claude Code when you're signed in to the same account, so you may not need both.
+
+| You use | Go to |
 | --- | --- |
-| [`seo-improvement`](skills/seo-improvement/SKILL.md) | Audits a WordPress site's SEO from evidence, then fixes it in small stages. No invented proof. |
-| [`doc-references`](skills/doc-references/SKILL.md) | Has Claude check the official docs before it writes the code. |
-| [`token-discipline`](skills/token-discipline/SKILL.md) | Spend fewer credits per coding session. |
-| [`wp-code-review`](skills/wp-code-review/SKILL.md) | Reviews a branch, diff or PR against the WordPress Developer Handbook. |
-| [`wp-content-writing-rules`](skills/wp-content-writing-rules/SKILL.md) | Keyword research, structure, readability and copy editing for posts and pages. |
+| Claude Code, and you're fine with a terminal | [Option 1](#option-1-terminal) |
+| Claude Code, and you'd rather have Claude do it | [Option 2](#option-2-ask-claude-code) |
+| The Claude app or claude.ai | [Option 3](#option-3-claude-app) |
 
-## Install with a Claude prompt
+### Option 1: Terminal
 
-Paste this into [Claude Code](https://code.claude.com/docs/en/overview). It installs every skill as is. To pick your own, change `all` on the first line to names from the table, such as `seo-improvement, wp-code-review`.
+You need [Git](https://git-scm.com/downloads) and [Claude Code](https://code.claude.com/docs/en/overview). On macOS or Linux, use your terminal. On Windows, use Git Bash, which comes with Git.
+
+Install every skill:
+
+```bash
+git clone https://github.com/matthummel-pa/skills.git wp-claude-skills
+bash wp-claude-skills/install.sh
+```
+
+Or name the ones you want:
+
+```bash
+bash wp-claude-skills/install.sh wp-code-review seo-improvement
+```
+
+The script copies skills to `~/.claude/skills`, where they work in all your projects. If you already have a different skill with the same name, it shows the changes and asks before replacing yours.
+
+### Option 2: Ask Claude Code
+
+Paste this into Claude Code on your own computer. To pick your own, change `all` on the first line to names from the table, such as `seo-improvement, wp-code-review`.
 
 ```text
 Skills to install: all
@@ -36,30 +67,75 @@ into my personal Claude skills folder: ~/.claude/skills
    folder, then list what you installed, skipped or replaced.
 ```
 
-Claude may ask you to approve the clone and copy commands. If a new skill doesn't show up, run `/reload-skills`. To use one, type `/` and its name, such as `/wp-code-review`, or ask for a task it covers.
+Claude may ask you to approve the clone and copy commands. A regular Claude chat can't write to that folder, so use Option 3 there.
 
-This needs Claude Code on your own computer. A regular Claude chat can't write to that folder by itself.
+### Option 3: Claude app
 
-## Install every skill with bash
+1. Download this repo: **Code > Download ZIP** at the top of the page. Then unzip it.
+2. Open the `skills` folder inside it and zip the one skill folder you want, such as `wp-code-review`. Zip the folder itself, not just the file in it.
+3. In Claude, open **Plugins** in the sidebar, click **Add**, then **Upload plugin**, and choose your ZIP. If your sidebar says **Customize** instead, go to **Customize > Skills**, click **+**, then **Create skill > Upload a skill**.
+4. Repeat for each skill.
 
-On macOS or Linux, run this in a terminal:
+Code execution has to be on in Claude's settings. On a Team or Enterprise plan, an owner may need to allow it. See [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) if the menus look different.
+
+`wp-code-review` and `token-discipline` are written for coding sessions, so they're most useful in Claude Code.
+
+### Share a skill with your team
+
+To give everyone on a project the same skill, copy its folder into that project and commit it. From the project's root:
 
 ```bash
-git clone https://github.com/matthummel-pa/skills.git
-bash skills/install.sh
+mkdir -p .claude/skills
+cp -R /path/to/wp-claude-skills/skills/wp-code-review .claude/skills/
 ```
 
-[`install.sh`](install.sh) copies new skills to `~/.claude/skills` and skips any that are already the same. If one of yours differs, it shows the changes and asks before replacing it.
+## Use a skill
 
-## Install one skill by hand
+Ask for a task the skill covers and Claude loads it by itself. In Claude Code, you can also call one by name:
+
+```text
+/wp-code-review
+```
+
+To check what's installed, run `/skills` in Claude Code.
+
+## Update
+
+Skills don't update by themselves. From the folder where you cloned the repo:
 
 ```bash
-git clone https://github.com/matthummel-pa/skills.git
-mkdir -p ~/.claude/skills
-cp -r skills/skills/token-discipline ~/.claude/skills/
+git -C wp-claude-skills pull
+bash wp-claude-skills/install.sh
 ```
 
-Swap in any skill name from the table. Copying does not add hooks or auto-updates. Read a skill before you install it, as you would any script.
+You'll see what changed in each skill before it's replaced. To update only some, add their names to the second command. In the Claude app, upload the new ZIP.
+
+## Make it yours
+
+Each skill is plain Markdown, so open its `SKILL.md` and change any rule that doesn't fit your work. Keep the `name` line the same as the folder name. When you update later, the installer shows your edits in the diff, and answering `n` keeps them.
+
+## Remove
+
+Delete the skill's folder:
+
+```bash
+rm -r ~/.claude/skills/wp-code-review
+```
+
+In the Claude app, remove it from the same place you added it.
+
+## Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| The skill doesn't show up in Claude Code | Run `/reload-skills`. If it's still missing, check that the file is at `~/.claude/skills/<skill-name>/SKILL.md`. |
+| Claude doesn't use the skill | Name it in your request, or call it with `/` and its name. |
+| The Claude app rejects the ZIP | Zip one skill folder at a time, and don't rename the folder. |
+| `git clone` says the folder already exists | You cloned it before. Follow [Update](#update) instead. |
+
+## Before you install
+
+Read a skill before you use it, as you would any code from the internet. Skills guide Claude, but they don't guarantee the result, so check its work before you publish or deploy.
 
 ## Related
 

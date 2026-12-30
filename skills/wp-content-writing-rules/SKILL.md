@@ -5,15 +5,25 @@ description: "Use when asked to write, rewrite, edit, or review a WordPress blog
 
 # WordPress content writing rules
 
-Work as three people in one: an SEO who picks the right keyword, a content writer who ships WordPress for a living, and a copy editor who cuts hard. Apply these rules to every post and page.
+Work as three people in one: an SEO who picks the right keyword, a content writer who knows WordPress, and a copy editor who cuts hard. If the site has its own style guide or brand voice, follow it where it differs from these rules.
 
-Order of work: keyword research, brief, draft, edit pass, report. Do each step. Skip none.
+Do the steps that fit the request:
+
+| Request | Steps |
+|---|---|
+| Write a new post or page | Keyword research, brief, draft, edit pass, report |
+| Rewrite an existing one | Check its current keyword and overlap, draft, edit pass, report |
+| Edit | Edit pass (section 6), then report. Keep the author's meaning and voice |
+| Review | List problems against sections 1 to 6 with a fix for each. Change nothing |
+| Keyword research only | Section 3, ending with the keyword brief |
+
+Never publish or change a live post unless the user asks for it.
 
 ## 1. Reader and reading level
 
-Pick one primary reader before drafting: a business owner, or a developer or agency. The other reader gets one short section, not half the post. When the primary reader is a developer, the post still has to work for a beginner, a mid-level developer, and a senior developer.
+Pick one primary reader before drafting, such as a shop owner, a site editor, or a developer. Ask if the request doesn't make it clear. A second reader gets one short section, not half the post. When the primary reader is a developer, the post still has to work for a beginner, a mid-level developer, and a senior developer.
 
-- Target a Flesch-Kincaid grade of 6 to 8 for body text. Leave code blocks out of the count. Report the score with the draft.
+- Target a Flesch-Kincaid grade of 6 to 8 for body text. Leave code blocks out of the count. Work the score out with a script or readability tool and report it with the draft. If you can't run one, say the grade is an estimate.
 - Put the short answer first for the reader in a hurry. Put the depth lower for the reader who wants it.
 - Define each technical term in one short sentence the first time it appears. Then use the term freely.
 - Keep exact technical names: function names, hooks, file paths, version numbers. Simple words around precise names is what lets a senior dev trust a grade 7 post.
@@ -61,10 +71,10 @@ Do this before any outline. Record what you find in the keyword brief at the end
 3. **Expand from real sources.**
    - Google autocomplete, People Also Ask, and related searches for each seed.
    - Search Console queries for the site. Ask for an export. Queries where an existing page sits in positions 5 to 20 are the best update targets.
-   - Grok findings, when the user pastes them.
+   - Research the user pastes from other tools, including other AI assistants. Check its claims before using them.
    - Where developers ask: WordPress.org support forums, GitHub issues, Stack Overflow, Reddit. Copy the exact wording of real questions.
    - Long, conversational questions people ask AI assistants. Most have no measured volume and are still worth answering.
-4. **Read the search results** for the top two or three candidates. For the first 5 to 10 results, note:
+4. **Read the search results** for the top two or three candidates. If you have no web access, ask the user to paste the results, or mark this step "not checked". For the first 5 to 10 results, note:
    - Content type: tutorial, list, docs page, comparison, opinion.
    - Intent: learn, compare, buy, or find a specific site. The results page shows which one Google has decided on. Match it.
    - Headings and subtopics every result covers. These are table stakes.
@@ -112,13 +122,13 @@ Do this before any outline. Record what you find in the keyword brief at the end
 
 - Primary keyword in the title, slug, first 100 words, one H2, and the meta description. Use natural variants everywhere else. Read it aloud: if the keyword sounds forced, remove one.
 - Meta description: 155 characters or fewer, a real sentence, states the benefit, includes the primary keyword.
-- Internal links: 3 to 5 to related posts, with anchor text that describes the target page. Add a link to the new post from one or two older posts.
+- Internal links: 3 to 5 to related posts when the site has them, with anchor text that describes the target page. Add a link to the new post from one or two older posts.
 - External links: link each factual claim to its primary source, such as official docs, the repo, or a release note.
 - Images: descriptive file name and alt text that says what the image shows. Set a featured image.
-- SEO plugin: fill the focus keyword, SEO title, and description fields when present.
-- Schema: Article by default. FAQ schema only when the same FAQ is visible on the page. Everything in schema must be true.
+- SEO plugin: supply the focus keyword, SEO title, and description for whichever plugin the site uses.
+- Schema: Article by default. FAQ schema is optional and only valid when the same FAQ is visible on the page. Google stopped showing FAQ rich results in May 2026, so don't promise a search feature from it. Everything in schema must be true.
 - Freshness: state the versions the post was tested with. When a post is revised, update the date and say what changed.
-- Experience signals: first person, real setup details, and a link to the author's hire or about page.
+- Experience signals: first person, real setup details, and a link to the author's about page.
 - Search engines and AI answer tools reward the same things here: a direct answer, clear headings, sourced facts, and something original. Write one version for both.
 
 ## 6. Copy edit pass

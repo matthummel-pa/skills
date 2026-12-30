@@ -5,25 +5,29 @@ description: "Spend fewer credits on a coding session. Use when starting work, p
 
 # Token discipline
 
-One task per session. A session that plans, edits five files, and deploys costs more than three short ones.
+Keep each session to one task. Every turn re-sends the conversation so far, so a long session that plans, edits, and deploys usually costs more than a few short ones.
+
+Saving tokens never means skipping a safety check, guessing at an API, or leaving a change untested.
 
 Before reading code:
 
-- Ask which file. Do not explore the repo to find it.
-- Do not read a built CSS bundle, `node_modules`, `vendor`, or `public/build`.
+- Use the file the user named. If they didn't name one, run one targeted search for the function, class, or error text. If that doesn't find it, ask.
+- Do not read generated or third-party files: `node_modules`, `vendor`, lock files, minified bundles, or build output such as `dist` and `public/build`. The exception is a bug that is in one of them.
 - Read the function, not the file, when the file is long.
 
 Model choice:
 
-- Faster model for small fixes and shipping.
-- Stronger model for planning only.
+- You can't switch the model yourself. When a different one would fit better, say so once and let the user change it with `/model`.
+- Suggest a faster model for small, well-defined fixes.
+- Suggest a stronger model for planning, hard bugs, and security work.
 
 Checks:
 
-- Let CI run pint, phpcs, and the build. Do not re-run a check that just passed.
+- Run the smallest check that covers the change, such as one test file or a linter on the changed files. Leave the full suite to CI if the project has it.
+- Do not re-run a check that just passed unless the code it covers has changed.
 - Batch questions. One message with three questions is cheaper than three round trips.
 
 Context:
 
-- Keep always-on instructions under 1 KB. Put project facts in a path-scoped rule, not in every reply.
-- When the thread gets long, start a new session with the files and the decision named. Do not paste the old thread.
+- Keep always-on instructions such as `CLAUDE.md` short. Put facts that apply to one part of the project in a path-scoped rule under `.claude/rules/`.
+- When the thread gets long, offer a short handoff note: the goal, the files, the decisions made, and the next step. The user can start a new session with that instead of pasting the old thread.
