@@ -40,6 +40,17 @@ Claude may ask you to approve the clone and copy commands. If a new skill doesn'
 
 This needs Claude Code on your own computer. A regular Claude chat can't write to that folder by itself.
 
+## Install every skill with bash
+
+On macOS or Linux, run this in a terminal:
+
+```bash
+git clone https://github.com/matthummel-pa/skills.git
+bash skills/install.sh
+```
+
+[`install.sh`](install.sh) copies new skills to `~/.claude/skills` and skips any that are already the same. If one of yours differs, it shows the changes and asks before replacing it.
+
 ## Install one skill by hand
 
 ```bash
